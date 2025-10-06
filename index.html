@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Tools - Free Online PDF Converter</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- PDF Processing Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>📄 PDF Tools</h1>
+                    <span class="tagline">Free Online PDF Converter</span>
+                </div>
+                <nav class="nav">
+                    <button class="btn btn--secondary btn--sm" onclick="showHome()">Home</button>
+                    <button class="btn btn--secondary btn--sm" onclick="showAbout()">About</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <main class="main" id="home-page">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h2>Every tool you need to work with PDFs in one place</h2>
+                <p>Every tool you need to use PDFs, at your fingertips. All are 100% FREE and easy to use! Merge, split, compress, convert, rotate, unlock and watermark PDFs with just a few clicks.</p>
+                
+                <!-- Features -->
+                <div class="features">
+                    <div class="feature">✅ 100% Free</div>
+                    <div class="feature">🔒 Secure & Private</div>
+                    <div class="feature">⚡ Fast Processing</div>
+                    <div class="feature">📱 Works on all devices</div>
+                </div>
+            </section>
+
+            <!-- Popular Tools -->
+            <section class="section">
+                <h3>Most Popular PDF Tools</h3>
+                <div class="tools-grid" id="popular-tools">
+                    <!-- Popular tools will be loaded here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- All Tools by Category -->
+            <section class="section">
+                <h3>All PDF Tools</h3>
+                <div class="categories">
+                    <button class="category-btn active" data-category="all">All Tools</button>
+                    <button class="category-btn" data-category="convert">Convert</button>
+                    <button class="category-btn" data-category="organize">Organize</button>
+                    <button class="category-btn" data-category="edit">Edit</button>
+                    <button class="category-btn" data-category="security">Security</button>
+                    <button class="category-btn" data-category="optimize">Optimize</button>
+                </div>
+                <div class="tools-grid" id="all-tools">
+                    <!-- All tools will be loaded here by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Tool Page -->
+    <div class="tool-page hidden" id="tool-page">
+        <div class="container">
+            <div class="tool-header">
+                <button class="btn btn--outline" onclick="showHome()">← Back to Home</button>
+                <div class="tool-info">
+                    <h2 id="tool-title"></h2>
+                    <p id="tool-description"></p>
+                </div>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="upload-section">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-content">
+                        <div class="upload-icon">📁</div>
+                        <h3>Select PDF files</h3>
+                        <p>or drop PDFs here</p>
+                        <input type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.html,.xls,.xlsx,.ppt,.pptx" style="display: none;">
+                        <button class="btn btn--primary" onclick="document.getElementById('file-input').click()">
+                            Select Files
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tool Options -->
+                <div class="tool-options hidden" id="tool-options">
+                    <!-- Options will be loaded based on selected tool -->
+                </div>
+
+                <!-- File List -->
+                <div class="file-list hidden" id="file-list">
+                    <h4>Selected Files:</h4>
+                    <div id="files-container"></div>
+                    <div class="file-actions">
+                        <button class="btn btn--primary" id="process-btn" onclick="processFiles()">
+                            Process Files
+                        </button>
+                        <button class="btn btn--secondary" onclick="clearFiles()">
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress -->
+                <div class="progress-section hidden" id="progress-section">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <p id="progress-text">Processing...</p>
+                </div>
+
+                <!-- Results -->
+                <div class="results-section hidden" id="results-section">
+                    <h4>✅ Processing Complete!</h4>
+                    <div id="download-links"></div>
+                    <button class="btn btn--secondary" onclick="resetTool()">Process More Files</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div class="about-page hidden" id="about-page">
+        <div class="container">
+            <button class="btn btn--outline" onclick="showHome()">← Back to Home</button>
+            
+            <div class="about-content">
+                <h2>About PDF Tools</h2>
+                <p>PDF Tools is a free online platform that provides essential PDF utilities right in your browser. All processing happens client-side, ensuring your documents remain private and secure.</p>
+                
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3>🔒 Privacy First</h3>
+                        <p>All processing happens in your browser. Your files never leave your device.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>⚡ Fast & Efficient</h3>
+                        <p>No uploads, no waiting. Process your PDFs instantly with our optimized tools.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>📱 Works Everywhere</h3>
+                        <p>Compatible with all modern browsers and devices. No installation required.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>💰 Completely Free</h3>
+                        <p>All tools are free to use with no hidden costs or registration required.</p>
+                    </div>
+                </div>
+
+                <div class="faq">
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="faq-item">
+                        <h4>Is it safe to upload my documents?</h4>
+                        <p>Yes! All processing happens locally in your browser. Your documents never leave your device or get uploaded to any server.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Do I need to create an account?</h4>
+                        <p>No registration required! All tools are available immediately without any sign-up process.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>What file formats are supported?</h4>
+                        <p>We support PDF, DOC, DOCX, JPG, JPEG, PNG, HTML, XLS, XLSX, PPT, and PPTX formats depending on the tool.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Are there any file size limits?</h4>
+                        <p>Since processing happens in your browser, the only limit is your device's available memory. Most documents process without issues.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>PDF Tools</h4>
+                    <p>Free online PDF utilities for everyone</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="#" onclick="showTool('merge-pdf')">Merge PDF</a></li>
+                        <li><a href="#" onclick="showTool('split-pdf')">Split PDF</a></li>
+                        <li><a href="#" onclick="showTool('compress-pdf')">Compress PDF</a></li>
+                        <li><a href="#" onclick="showTool('pdf-to-word')">PDF to Word</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#" onclick="showAbout()">About</a></li>
+                        <li><a href="#" onclick="showAbout()">FAQ</a></li>
+                        <li><a href="#" onclick="showAbout()">Privacy</a></li>
+                        <li><a href="#" onclick="showAbout()">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PDF Tools. All rights reserved. Made for Blogger integration.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div class="toast hidden" id="toast">
+        <span id="toast-message"></span>
+        <button onclick="hideToast()">×</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
